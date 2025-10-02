@@ -1,0 +1,23 @@
+# WinSCP script to synchronize remote FTP music folder to local
+# Downloads all files from ftp://192.168.2.145:1259/sdcard/Music
+# to C:\Users\admin\Music, skipping files that already exist locally
+# Executed on 2025-10-02
+# Excute with: winscp.com /script=sync_music.txt /ini=nul /log=winscp.log
+# Please see the batch script that allows user and password at runtime
+
+
+# Abort on errors and disable confirmation prompts for automation
+option batch abort
+option confirm off
+
+# Connect to FTP server with given username and password
+open ftp://<user>:<password>192.168.2.145:1259/
+
+# Synchronize remote folder to local folder (download new and changed files)
+synchronize local "C:\Users\admin\Music" "/sdcard/Music"
+
+# Close FTP connection
+close
+
+# Exit WinSCP scripting interface
+exit
